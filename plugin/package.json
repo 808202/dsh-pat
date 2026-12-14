@@ -1,0 +1,32 @@
+{
+  "name": "dsh-pat",
+  "version": "0.2.0",
+  "type": "module",
+  "description": "陪玩：给 agent 一双看游戏的眼睛、一张脸和一张嘴（明日方舟 · 卫戍协议）",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "arknights",
+    "companion",
+    "ocr",
+    "desktop-pet"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

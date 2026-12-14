@@ -1,0 +1,60 @@
+# NOTICE / 第三方声明
+
+本仓库包含两类代码，授权不同，请分开阅读。
+
+## 一、作者自写部分（MIT）
+
+`plugin/`、`runtime/`、`docs/` 下除特别注明外，均为本项目作者编写，以根目录 `LICENSE`（MIT）授权。
+
+## 二、移植部分（Apache License 2.0）
+
+`assistant/` 目录移植自 **高效雅雅 · 卫戍协议助手（StrongholdAssistant）**，
+其上游可追溯至 **ASP Assistant · Arknights**（https://github.com/bingyunhe/asp-assistant-arknights）
+与 **ASP Assistant**（https://github.com/Moonfair/ASP_Assistant）。
+
+原始许可与声明文件已原样保留：
+
+- `assistant/LICENSE` — Apache License 2.0 标准文本
+- `assistant/LICENSE.upstream` — 上游原始许可文本
+- `assistant/NOTICE` — 上游 NOTICE（含二次派生说明）
+- `assistant/ASSETS.md` — 素材来源与权利说明
+
+这些文件的条款优先于本仓库根目录的 MIT 许可。
+
+### 移植范围
+
+| 原项目位置 | 本项目位置 |
+|---|---|
+| `ShopReader.cs` / `ShopLayout.cs` / `GameUiScale.cs` | `assistant/shop_reader.py`、`shop_live.py` |
+| `HostApi.Shop.cs` 的 `RecomputeTracking` | `assistant/track.py` |
+| `EconomyReader.cs` | `assistant/economy_reader.py` |
+| `RoundEnemyReader.cs` / `EnemyRecognizer.cs` / `BoardRecognizer.cs` | `assistant/enemy_reader.py`、`board_recognizer.py` |
+| `BoardRouteStore.cs` | `assistant/routes.py`、`route_overlay.py` |
+| `CovenantBarReader.cs` / `CustomPickReader.cs` / `MatchStrategyReader.cs` | `assistant/covenant_reader.py`、`custom_pick_reader.py`、`strategy_reader.py` |
+| `BanIconGrid.cs` / `BanCovenantReader` / `RosterReader.cs` | `assistant/ban_reader.py`、`ban_covenant_reader.py`、`roster_reader.py` |
+| `CollectionHudReader.cs` | `assistant/vitals_reader.py`、`result_reader.py` |
+| `FieldReader.ReadCells` / `sprite-model.onnx` | `assistant/field_reader.py`、`data/sprite-model.onnx` |
+| `data/` 目录 | `assistant/data/`（已剔除头像、皮肤等美术资源） |
+
+未移植：WPF 界面、MaaFramework 运行时、`FieldTracker` 跨帧跟踪、站位推荐。
+
+## 三、游戏素材
+
+《明日方舟》的游戏数据、角色名称、图像与字体版权归 **鹰角网络（Hypergryph）** 所有。
+软件许可（MIT / Apache-2.0）**不重新授权**这些素材。
+
+本仓库为个人兴趣项目，与鹰角网络无任何关联，未获其授权或背书。
+使用前请自行确认符合游戏用户协议与当地法律。
+
+## 四、未包含的内容
+
+以下内容因体积或第三方权利原因**不随仓库分发**：
+
+- 语音合成模型权重（GPT-SoVITS / RVC），以及训练语料
+- 翻唱音频
+- 干员头像（`data/operator_avatars/`）与皮肤图（`data/skins/`）
+- OCR 模型（由 `rapidocr_onnxruntime` 包自带）
+- 精灵模板 `sprite-templates.bin.gz`、召唤物模板 `summon-templates.bin.gz`
+
+缺少头像/皮肤只影响面板观感；缺少模板只影响「场上认人」的召唤物细分，
+其余读屏功能不受影响。

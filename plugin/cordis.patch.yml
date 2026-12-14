@@ -1,0 +1,4 @@
+- insert:
+    - id: dsh-pat
+      name: '@local/dsh-pat'
+      config: {}

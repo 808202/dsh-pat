@@ -1,0 +1,53 @@
+{
+  "_说明": {
+    "用法": "复制为 config.json，把 pythonExe / script / panelScript 改成你自己机器上的路径。",
+    "PAT_HOME": "把这一个文件夹设为环境变量 PAT_HOME；不设时插件默认读 D:\\AI-Backup\\pat。",
+    "reader.script": "ws_pipeline.py 是完整读屏（快照 + 事件）；只想要回合/血量可以用更轻的 reader。",
+    "ocr.engine": "maa 表示走 MAA 的 OCR 资源，rapid 表示走 rapidocr_onnxruntime。"
+  },
+  "reader": {
+    "pythonExe": "python",
+    "script": "ws_pipeline.py",
+    "intervalSec": 6,
+    "gameRegion": {
+      "width": 2560,
+      "height": 1440
+    }
+  },
+  "pet": {
+    "pythonExe": "python",
+    "script": "pet_app.py"
+  },
+  "voice": {
+    "enabled": false,
+    "pythonExe": "python",
+    "script": "speak.py",
+    "minIntervalSec": 5,
+    "reply": {
+      "enabled": false
+    },
+    "gain": 0.5
+  },
+  "wake": {
+    "mode": "turn",
+    "tier": "normal",
+    "swingThreshold": 15,
+    "minGapSec": 60
+  },
+  "audio": {
+    "script": "audio_player.ps1",
+    "powershell": "powershell.exe",
+    "volume": 50,
+    "musicDirs": []
+  },
+  "assistant": {
+    "pythonExe": "python",
+    "script": "assistant.py",
+    "panelScript": "assistant_panel.py",
+    "port": 8765
+  },
+  "ocr": {
+    "threads": 1,
+    "engine": "maa"
+  }
+}

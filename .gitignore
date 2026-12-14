@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 运行产物
+bus/
+logs/
+*.log
+audio-cache/
+*.pid
+
+# 本机配置（含本机路径，别提交）
+config.json
+config.local.json
+
+# 语音/翻唱相关（有版权，不进仓库）
+songs/
+voice/
+*.wav
+*.mp3
+*.flac
+*.m4a
+
+# 截图与临时文件
+*.jpg
+*.jpeg
+*.png
+!assistant/data/**/*.png
+!docs/images/*.png
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

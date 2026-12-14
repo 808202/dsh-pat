@@ -1,0 +1,13 @@
+# 读屏 / 识别
+opencv-python>=4.8
+numpy>=1.24
+Pillow>=10.0
+mss>=9.0
+rapidocr_onnxruntime>=1.3
+
+# 桌宠窗口
+PySide6>=6.6
+
+# 杂项
+requests>=2.31
+psutil>=5.9
