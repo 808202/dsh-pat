@@ -128,8 +128,8 @@
 ### 步骤
 
 ```powershell
-git clone <this-repo> D:\AI-Backup\pat
-cd D:\AI-Backup\pat
+git clone https://github.com/808202/dsh-pat.git
+cd dsh-pat
 
 # 1. Python 依赖
 python -m venv .venv
@@ -139,8 +139,8 @@ python -m venv .venv
 copy runtime\config.example.json runtime\config.json
 #    改 pythonExe / script 路径；把 config.json 里的相对路径补成绝对路径
 
-# 3. 告诉插件运行时在哪
-setx PAT_HOME "D:\AI-Backup\pat"
+# 3. 告诉插件运行时在哪（填你实际 clone 下来的目录）
+setx PAT_HOME "%CD%"
 
 # 4. 插件
 #    把 plugin\ 整个目录放进 DSH 的插件目录，或在 DSH 里本地加载
