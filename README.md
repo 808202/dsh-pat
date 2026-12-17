@@ -139,8 +139,8 @@ python -m venv .venv
 copy runtime\config.example.json runtime\config.json
 #    改 pythonExe / script 路径；把 config.json 里的相对路径补成绝对路径
 
-# 3. 告诉插件运行时在哪（填你实际 clone 下来的目录）
-setx PAT_HOME "%CD%"
+# 3. 告诉插件运行时在哪（指向 runtime 这一层，不是仓库根）
+setx PAT_HOME "%CD%\runtime"
 
 # 4. 插件
 #    把 plugin\ 整个目录放进 DSH 的插件目录，或在 DSH 里本地加载
@@ -165,7 +165,7 @@ setx PAT_HOME "%CD%"
 | `pat_screen` | 让读屏立刻抓一帧（重，按需） |
 | `pat_route` | 本回合出怪路线事实 |
 | `pat_assistant` / `pat_assistant_panel` | 助手面板开关 / 读面板分节 |
-| `pat_idle` | 取一条没用过的冷知识 / 冷笑话素材 |
+| `pat_idle` | 取一条没用过的素材：冷知识 / 闲聊 / 冷笑话 / 梗 / 台词 |
 | `pet_say` | 说到桌宠气泡 |
 | `pat_audio` | 放音频 / 放歌（本地或 http(s)，可暂停/继续/调音量/限时） |
 | `pat_voice` / `pat_voice_mode` | 用指定音色念 / 开关语音回话 |
@@ -194,6 +194,7 @@ runtime/           Python 运行时
   assistant.py     助手面板服务
   audio_player.ps1 音频播放器
   pet_app.py       桌宠窗口（可选，日常用 dsh-pet）
+  chat-kit.json    空档闲聊素材库（冷知识 / 闲聊 / 冷笑话 / 梗 / 台词，247 条）
   game-intro.md / manual.md / game-rules.md
 assistant/         读屏模块（移植自 StrongholdAssistant）
   route_overlay.py 路线覆盖层

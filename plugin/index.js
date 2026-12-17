@@ -1384,18 +1384,26 @@ export function apply(ctx, config) {
 
   register(
     'pat_idle',
-    '空档闲聊素材：从素材库里取一条没用过的冷知识或冷笑话（用过的两周内不再给）。返回素材本身，说法由你自己组织。',
+    '空档闲聊素材：从素材库里取一条没用过的素材（用过的两周内不再给）。返回素材本身，说法由你自己组织。',
     {
-      kind: { type: 'string', description: 'fact（冷知识）/ joke（冷笑话）/ any（不限，默认）' },
+      kind: {
+        type: 'string',
+        description: 'fact（冷知识）/ chat（方舟闲聊）/ joke（冷笑话）/ meme（梗）/ quote（台词，强关联时用）/ any（不限，默认，不含台词）',
+      },
     },
     [],
     async (args) => {
       const wanted = String(args.kind || 'any');
+      const allowed = ['fact', 'chat', 'joke', 'meme', 'quote', 'any'];
+      if (!allowed.includes(wanted)) {
+        return { content: '', note: 'kind 只能是 fact / chat / joke / meme / quote / any' };
+      }
       const kit = readJson(path.join(DATA, 'chat-kit.json'), null) || { items: [] };
       const usedPath = path.join(BUS, 'chat-kit-used.json');
       const used = readJson(usedPath, {}) || {};
       const today = new Date().toISOString().slice(0, 10);
       const fresh = (kit.items || []).filter((it) => {
+        if (wanted === 'any' && it.kind === 'quote') return false; // 台词要强关联，不混进默认抽取
         if (wanted !== 'any' && it.kind !== wanted) return false;
         const last = used[it.id];
         if (!last) return true;
@@ -1403,13 +1411,14 @@ export function apply(ctx, config) {
         return days > 14;
       });
       if (!fresh.length) return { content: '', note: '素材库里的都用过了（两周内不重复），这次别硬讲' };
-      // 类型加权：冷知识 40% / 笑话 35% / 梗 25%（梗最挑场合，少出）
+      // 类型加权（any）：闲聊 30% / 冷知识 30% / 冷笑话 20% / 梗 20%
     const bucket = (kind) => fresh.filter((it) => it.kind === kind);
     const roll = Math.random();
     const pools = [
-      [bucket('fact'), 0.4],
-      [bucket('joke'), 0.35],
-      [bucket('meme'), 0.25],
+      [bucket('chat'), 0.3],
+      [bucket('fact'), 0.3],
+      [bucket('joke'), 0.2],
+      [bucket('meme'), 0.2],
     ];
     let acc = 0;
     let pool = [];
@@ -1425,15 +1434,22 @@ export function apply(ctx, config) {
       used[pick.id] = today;
       writeJson(usedPath, used);
       // 只给素材本身（事实/笑点），不给现成台词
-      return {
+      const howto = pick.kind === 'quote'
+        ? '台词：有语音就念出来，没语音就照常当文字说；念了也要把文字完整发（台词原文 + 后面那句解释/接话）。强关联优先，别安错人；一次一句。'
+        : pick.kind === 'chat' && pick.grade === 'B'
+          ? '闲聊素材（B 类）：外号、自嘲、强度梗，得自己包一层或当吐槽用；按自己的话讲，不要念出处，不要连续用。'
+          : '按自己的话讲，一条就够；不要念出处，不要连续用。';
+      const out = {
         id: pick.id,
         kind: pick.kind,
         tag: pick.tag,
         content: pick.text,
         source: pick.source,
         remaining: fresh.length - 1,
-        howto: '按自己的话讲，一条就够；不要念出处，不要连续用。',
+        howto,
       };
+      if (pick.grade) out.grade = pick.grade;
+      return out;
     },
   );
 
@@ -2169,6 +2185,7 @@ export function apply(ctx, config) {
     const used = readJson(KIT_USED, {}) || {};
     const today = new Date().toISOString().slice(0, 10);
     const fresh = (kit.items || []).filter((it) => {
+      if (it.kind === 'quote') return false; // 台词要强关联，不在空档自动乱念
       const last = used[it.id];
       if (!last) return true;
       return (Date.now() - new Date(last).getTime()) / 86400000 > 14;
@@ -2208,9 +2225,14 @@ export function apply(ctx, config) {
     if (Date.now() - Number(last.at || 0) < 90_000) return; // 两次之间至少 90 秒
     const material = pickMaterial();
     if (!material) return;
-    const materialText = material.kind === 'fact'
+    let materialText = material.kind === 'fact'
       ? `冷知识：${material.text}`
-      : material.text;
+      : material.kind === 'chat'
+        ? `闲聊素材：${material.text}`
+        : material.text;
+    if (material.kind === 'chat' && material.grade === 'B') {
+      materialText += '\n（用法：外号、自嘲、强度梗，得自己包一层或当吐槽用，别当冷知识念。）';
+    }
     // 插件只给素材，不替桌宠说最终台词。
     const prompt = [
       '【陪玩·空档素材】',
